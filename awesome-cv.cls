@@ -804,22 +804,23 @@
 }
 
 % Define an environment for cvhonor
-% Usage: \begin{cvhonors}[<date-column-width>]
-\newenvironment{cvhonors}[1][1.5cm]{%
-  \vspace{\acvSubsectionContentGap}
-  \setlength\tabcolsep{0pt}
-  \renewcommand{\arraystretch}{0.6}
-  \setlength{\extrarowheight}{0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{#1} @{\hspace{0.25cm}} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-#1-2.75cm\relax} >{\raggedleft\arraybackslash}p{2.5cm}}
+% Each honor is one run of text so résumé parsers keep its date and ID with it.
+% Usage: \begin{cvhonors}
+\newenvironment{cvhonors}[1][]{%
+  \vspace{\dimexpr\acvSubsectionContentGap+1.5mm\relax}
+  \begingroup
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \raggedright
 }{%
-  \end{tabular*}\par
+  \endgroup
   \vspace{\acvSubsectionContentBottomSkip}%
   \acvEndSectionContent
 }
 % Define a line of cv information(honor, award or something else)
 % Usage: \cvhonor{<position>}{<title>}{<location>}{<date>}
 \newcommand*{\cvhonor}[4]{%
-  \honordatestyle{#4} & \honorpositionstyle{#1}\ifempty{#2}{}{,} \honortitlestyle{#2} & \honorlocationstyle{\makebox[\linewidth][r]{#3}} \\
+  \noindent\honorpositionstyle{#1}\ifempty{#2}{}{, \honortitlestyle{#2}}\ifempty{#4}{}{, \honordatestyle{#4}}\ifempty{#3}{}{, \honorlocationstyle{Credential ID #3}}\par
 }
 
 % Define an environment for cvskill
