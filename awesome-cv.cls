@@ -820,7 +820,7 @@
 % Define a line of cv information(honor, award or something else)
 % Usage: \cvhonor{<position>}{<title>}{<location>}{<date>}
 \newcommand*{\cvhonor}[4]{%
-  \noindent\honorpositionstyle{#1}\ifempty{#2}{}{, \honortitlestyle{#2}}\ifempty{#4}{}{, \honordatestyle{#4}}\ifempty{#3}{}{, \honorlocationstyle{Credential ID #3}}\par
+  \noindent\honorpositionstyle{#1}\ifempty{#2}{}{, \honortitlestyle{#2}}\ifempty{#4}{}{, \honordatestyle{#4}}\ifempty{#3}{}{\xleaders\hbox{\char32}\hfill\honorlocationstyle{Credential ID #3}}\par
 }
 
 % Define an environment for cvskill
