@@ -28,15 +28,16 @@
     {Nov. 2024 – Mar. 2026} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Designed and delivered an LLM-powered ASP.NET Core service on Azure Kubernetes Service from proof of concept to production, bringing the first AI features to a legal-tech platform serving hundreds of thousands of corporate users.}
-        \item {Shipped LLM features on Azure OpenAI through Azure AI Foundry: structured extraction of entries from free text, classification, constrained rewriting with PII removal, and entity matching against Elasticsearch, using structured output and tool calling.}
-        \item {Built embedding-based prediction: a daily batch and incremental pipeline generates Azure OpenAI embeddings and publishes them through Kafka into OpenSearch, where filtered vector search returns the top three predictions with confidence scores.}
-        \item {Implemented a multi-agent rule-enforcement workflow in which a generator agent and a validator agent iterate in a correction loop and return span-level fix suggestions as structured output. Led the migration of all AI features from Semantic Kernel to Microsoft Agent Framework.}
-        \item {Built LLM evaluation from the ground up: a golden dataset of hundreds of reviewed cases, Accuracy and Macro/Micro F1 for classification, Hit@5 and MRR for retrieval, and human-calibrated LLM-as-a-Judge metrics for Correctness, Faithfulness, and Relevance. Every prompt or model change had to pass the pipeline in Azure DevOps before release, improving key metrics by approximately 5--20\% across workflows.}
-        \item {Lowered inference cost through model tiering, prompt and token reduction, caching, and batching, with regression evaluations protecting output quality on moves to smaller models.}
-        \item {Coordinated a new cross-functional AI team across QA, MLOps, Data Science, DevOps, and Product, guided AI architecture decisions, interviewed AI Engineer candidates, and mentored QA specialists on testing non-deterministic output.}
-        \item {Co-designed a partner team's Python chatbot built on LangChain and LangGraph: shaped its architecture, developed the API endpoints it integrates with, reviewed its code, and contributed changes to its codebase and infrastructure configuration. Also wrote Python data generation and migration scripts.}
-        \item {Maintained Helm charts, migrated CI/CD from Jenkins to Azure DevOps Pipelines, built Grafana dashboards for AI feature metrics, and ran company-wide hands-on sessions on GitHub Copilot and Cursor workflows.}
+        \item {Took an LLM-powered ASP.NET Core service on Azure Kubernetes Service from proof of concept to production in under 6 months, shipping 5 AI features, the first on a legal-tech platform serving hundreds of thousands of corporate users.}
+        \item {Built LLM evaluation from the ground up: a 400+ case golden dataset with Accuracy, Macro/Micro F1, Hit@5, MRR, and human-calibrated LLM-as-a-Judge metrics for Correctness, Faithfulness, and Relevance, gating every prompt and model change in Azure DevOps before release. Iterating prompts and models against it improved metrics by up to 20\% across workflows.}
+        \item {Shipped LLM features on Azure OpenAI through Azure AI Foundry that replaced manual entry and lookup: structured extraction of entries from free text, classification, constrained rewriting with PII removal, and entity matching against Elasticsearch, handling 10K+ requests daily with structured output and tool calling.}
+        \item {Built embedding-based prediction over 1M+ records: a daily incremental pipeline generates Azure OpenAI embeddings and publishes them through Kafka into OpenSearch, where filtered vector search suggests the top three matching categories for each new entry with confidence scores.}
+        \item {Implemented a multi-agent rule-enforcement workflow that catches violations of client-configurable rules before submission rather than after rejection: a generator agent and a validator agent iterate in a correction loop and return span-level fix suggestions as structured output. Led the migration of all 5 AI features from Semantic Kernel to Microsoft Agent Framework.}
+        \item {Built a Model Context Protocol (MCP) server exposing 10+ tools over the platform's internal API, so agents built by other teams across the company could integrate with it without custom integration work.}
+        \item {Lowered inference cost through model tiering, prompt and token reduction, caching, and batching, with individual changes saving \mbox{10--50\%} and model tiering delivering the largest savings. Regression evaluations guarded output quality when moving to smaller models.}
+        \item {Co-designed the architecture of a Python LangChain and LangGraph chatbot through its pilot, built the 5+ API endpoints it integrates with, reviewed its code, and contributed to its codebase and infrastructure configuration.}
+        \item {Coordinated a new 5+ person AI team of developers, MLOps engineers, and data scientists, working with DevOps engineers, product owners, and designers from other teams. Guided AI architecture decisions, interviewed AI Engineer candidates, and mentored QA specialists on testing non-deterministic output.}
+        \item {Maintained Helm charts, migrated CI/CD from Jenkins to Azure DevOps Pipelines, built Grafana dashboards for AI feature metrics, wrote Python scripts for data generation and migration, and ran hands-on GitHub Copilot and Cursor sessions for 50+ engineers company-wide.}
       \end{cvitems}
     }
 
@@ -49,7 +50,7 @@
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
         \item {Delivered end-to-end C\#/.NET features across RESTful microservices, a monolithic application, plugin packages, and the desktop client.}
-        \item {Developed and optimized complex SQL queries for data retrieval and reporting, refining execution plans with database engineers to improve performance.}
+        \item {Developed and optimized SQL queries for data retrieval and reporting, and refined their execution plans with database engineers to improve performance.}
         \item {Reviewed code, proposed refactors that brought legacy code in line with modern .NET standards, and resolved deployment issues with QA and DevOps during releases.}
       \end{cvitems}
     }
@@ -62,7 +63,7 @@
     {Sep. 2021 – Dec. 2023} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Joined as an intern, then promoted to Trainee in Dec. 2021 and Junior Software Engineer in May 2022.}
+        \item {Promoted twice in 8 months: from intern to Trainee in Dec. 2021 and to Junior Software Engineer in May 2022.}
         \item {Delivered REST API features and bug fixes across microservices, a monolithic application, and plugin packages, and resolved client-specific support tickets requiring domain knowledge.}
         \item {Created developer wikis for environment setup and API documentation, and curated a shared SQL query library for investigations and data generation.}
       \end{cvitems}

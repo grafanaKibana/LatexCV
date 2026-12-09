@@ -1,6 +1,12 @@
 %-------------------------------------------------------------------------------
 %	CONFIGURATIONS (SHARED)
 %-------------------------------------------------------------------------------
+% Emit real space glyphs so PDF text extraction keeps word boundaries.
+\XeTeXinterwordspaceshaping=2
+
+% Avoid hyphenating words across lines so résumé parsers keep keywords whole.
+\hyphenpenalty=10000
+
 % Configure page margins with geometry
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
 
