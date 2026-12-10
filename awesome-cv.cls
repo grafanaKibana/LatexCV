@@ -89,8 +89,8 @@
     ItalicFont=Geist-Italic.otf,
     BoldFont=Geist-SemiBold.otf,
     BoldItalicFont=Geist-SemiBoldItalic.otf,
-    FontFace={l}{n}{Font=Geist-ExtraLight.otf},
-    FontFace={l}{it}{Font=Geist-ExtraLightItalic.otf},
+    FontFace={l}{n}{Font=Geist-Light.otf},
+    FontFace={l}{it}{Font=Geist-LightItalic.otf},
   ]
   \setmonofont{GeistMono-Regular.otf}[Path=.build-cache/geist-font/GeistMono/otf/]
 }{
@@ -101,8 +101,8 @@
     ItalicFont=* Italic,
     BoldFont=Geist-SemiBold,
     BoldItalicFont=Geist-SemiBoldItalic,
-    FontFace={l}{n}{Font=Geist-ExtraLight},
-    FontFace={l}{it}{Font=Geist-ExtraLightItalic},
+    FontFace={l}{n}{Font=Geist-Light},
+    FontFace={l}{it}{Font=Geist-LightItalic},
   ]
   \setmonofont{Geist Mono}
 }
@@ -211,14 +211,14 @@
     \color{awesome}\sectionstyleface{\@acvSectionTmp}}%
       {\color{text}\sectionstyleface{\@acvSectionTmp}}}
 \newcommand*{\subsectionstyle}[1]{{\fontsize{10pt}{1em}\bodyfont\bfseries\color{awesome} #1}}
-\newcommand*{\paragraphstyle}{\fontsize{9pt}{1em}\bodyfontlight\upshape\color{text}}
+\newcommand*{\paragraphstyle}{\fontsize{9.5pt}{\acvBodyLeading}\bodyfontlight\upshape\color{text}}
 
 % For elements of entry
 \newcommand*{\entrytitlestyle}[1]{{\fontsize{10pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
-\newcommand*{\entrypositionstyle}[1]{{\fontsize{8pt}{1em}\bodyfontlight\upshape\color{graytext} #1}}
-\newcommand*{\entrydatestyle}[1]{{\fontsize{8pt}{1em}\bodyfontlight\slshape\color{graytext} #1}}
-\newcommand*{\entrylocationstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
-\newcommand*{\descriptionstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\upshape\color{text} #1}}
+\newcommand*{\entrypositionstyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfont\upshape\color{awesome} #1}}
+\newcommand*{\entrydatestyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfontlight\slshape\color{graytext} #1}}
+\newcommand*{\entrylocationstyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfontlight\slshape\color{awesome} #1}}
+\newcommand*{\descriptionstyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfontlight\upshape\color{text} #1}}
 
 % For elements of subentry
 \newcommand*{\subentrytitlestyle}[1]{{\fontsize{8pt}{1em}\bodyfont\mdseries\color{graytext} #1}}
@@ -228,14 +228,14 @@
 \newcommand*{\subdescriptionstyle}[1]{{\fontsize{8pt}{1em}\bodyfontlight\upshape\color{text} #1}}
 
 % For elements of honor
-\newcommand*{\honortitlestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\color{graytext} #1}}
-\newcommand*{\honorpositionstyle}[1]{{\fontsize{9pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
-\newcommand*{\honordatestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\color{graytext} #1}}
-\newcommand*{\honorlocationstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
+\newcommand*{\honortitlestyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfont\color{graytext} #1}}
+\newcommand*{\honorpositionstyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfont\bfseries\color{darktext} #1}}
+\newcommand*{\honordatestyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfont\color{graytext} #1}}
+\newcommand*{\honorlocationstyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfontlight\slshape\color{awesome} #1}}
 
 % For elements of skill
 \newcommand*{\skilltypestyle}[1]{{\fontsize{10pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
-\newcommand*{\skillsetstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\color{text} #1}}
+\newcommand*{\skillsetstyle}[1]{{\fontsize{9.5pt}{\acvBodyLeading}\bodyfontlight\color{text} #1}}
 
 % For elements of the cover letter
 \newcommand*{\lettersectionstyleface}[1]{{\fontsize{10pt}{12pt}\bodyfont\mdseries #1}}
@@ -463,24 +463,41 @@
 
 % Others
 \newcommand{\acvSectionGap}{3mm}
+% Baseline-to-baseline distance shared by all body text.
+\newlength{\acvBodyLeading}
+\setlength{\acvBodyLeading}{12.6pt}
 \newcommand{\acvSectionContentGap}{2.5mm}
 \newcommand{\acvSubsectionGap}{2.5mm}
 \newcommand{\acvSubsectionContentGap}{0.5mm}
-\newcommand{\acvSubsectionContentBottomSkip}{0mm}
 \newcommand{\acvEntryGap}{0mm}
-\newcommand{\acvEntryDescriptionTopSkip}{0mm}
-\newcommand{\acvItemGap}{0.6mm}
-\newcommand{\acvEntryContentTopSkip}{-4mm}
-\newcommand{\acvEntryContentBottomSkip}{0mm}
+\newcommand{\acvEntryDescriptionGap}{0.5mm}
 
 \newbool{acvSectionContentStarted}
 \newbool{acvFirstEntry}
 \newbool{acvFirstProject}
 
+% The first line of every section is raised to the height of an entry
+% table row, so each section's first baseline sits the same distance
+% below its heading whatever renderer draws it.
+% Its last line is given the depth of an entry table row, so every
+% section also ends the same distance below its last baseline.
+\newlength{\acvLeadHeight}
+\newlength{\acvTailDepth}
+\newif\ifacvLeadPending
+\newcommand{\acvLeadStrut}{%
+  \ifacvLeadPending
+    \global\acvLeadPendingfalse
+    \leavevmode\vrule height\acvLeadHeight depth\z@ width\z@
+  \fi
+}
+
 \newcommand{\acvBeginSectionContent}{%
   \ifbool{acvSectionContentStarted}{}{
     \vspace{\acvSectionContentGap}%
     \setbool{acvSectionContentStarted}{true}%
+    \global\acvLeadHeight=\arraystretch\ht\strutbox
+    \global\acvTailDepth=\arraystretch\dp\strutbox
+    \global\acvLeadPendingtrue
   }%
 }
 
@@ -496,8 +513,27 @@
   \hrule height 0pt depth 0pt width 0pt
 }
 
+% End the paragraph and pad its last line to the depth of an entry table row.
+\newcommand{\acvPadToTailDepth}{%
+  \par
+  \ifdim\prevdepth>-\p@\ifdim\prevdepth<\acvTailDepth
+    \vskip\dimexpr\acvTailDepth-\prevdepth\relax
+  \fi\fi
+}
+
+% Space an entry or project from the one above it, whatever the last line's depth:
+% table-row depth, then TeX's \lineskip, then the shared entry gap.
+\newcommand{\acvEntrySeparator}{%
+  \acvPadToTailDepth
+  \nointerlineskip
+  \vspace{\dimexpr\acvEntryGap+\lineskip\relax}%
+}
+
 % End every content renderer at the shared boundary before \acvSectionGap.
-\newcommand{\acvEndSectionContent}{\acvVerticalBoundary}
+\newcommand{\acvEndSectionContent}{%
+  \acvPadToTailDepth
+  \acvVerticalBoundary
+}
 
 %-------------------------------------------------------------------------------
 %                Commands for utilities
@@ -691,7 +727,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{Telegram \@telegram}}%
+          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{Telegram @\@telegram}}%
         }%
       \ifthenelse{\isundefined{\@googlescholarid}}%
         {}%
@@ -728,7 +764,7 @@
 \newcommand{\cvsection}[1]{%
   \setlength{\parskip}{0pt}%
   \par\addvspace{\acvSectionGap}%
-  \sectionstyle{#1}
+  \sectionstyle{\vphantom{ACGOSQbdhklfgjpqy}#1}
   \phantomsection
   \color{sectiondivider}\vhrulefill{0.9pt}\par\nobreak
   \acvVerticalBoundary\nobreak
@@ -742,12 +778,14 @@
   \subsectionstyle{#1}
   \phantomsection\par\nobreak
   \acvVerticalBoundary
+  \vspace{\acvSubsectionContentGap}%
 }
 
 % Define a paragraph for CV
 \newenvironment{cvparagraph}{%
   \acvBeginSectionContent
   \paragraphstyle
+  \everypar{\acvLeadStrut}%
 }{%
   \unskip\strut\acvEndSectionContent
 }
@@ -764,19 +802,34 @@
 \newcommand*{\cventry}[5]{%
   \ifbool{acvFirstEntry}
     {\setbool{acvFirstEntry}{false}}
-    {\par\vspace{\acvEntryGap}}%
-  \ifblank{#5}{}{\vspace{\acvEntryDescriptionTopSkip}}%
+    {\acvEntrySeparator}%
   \setlength\tabcolsep{0pt}
   \setlength{\extrarowheight}{0pt}
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
     \ifempty{#2#3}
-      {\entrytitlestyle{#1} & \entrydatestyle{#4} \\}
-      {\entrytitlestyle{#1} & \entrydatestyle{#4} \\
+      {\acvLeadStrut\entrytitlestyle{#1} & \entrydatestyle{#4} \\}
+      {\acvLeadStrut\entrytitlestyle{#1} & \entrydatestyle{#4} \\
       \entrypositionstyle{#2} & \entrylocationstyle{#3} \\}
-    \ifblank{#5}
-      {}
-      {\multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}} \\}
   \end{tabular*}\par
+  % The last row ends a strut depth below its baseline, so the description
+  % is set one body line below that baseline.
+  \prevdepth=\acvTailDepth
+  % An entry is never split across pages.
+  \ifblank{#5}{}{%
+    \nobreak
+    \vspace{\acvEntryDescriptionGap}%
+    {\interlinepenalty\@M \clubpenalty\@M \widowpenalty\@M
+     \@beginparpenalty\@M \@itempenalty\@M
+     \raggedright\descriptionstyle{#5\endgraf}}%
+  }%
+}
+
+% Usage inside the <description> of \cventry, before cvitems:
+%   \cventrycontext{<one-line product description>}{<comma-separated stack>}
+% Either argument may be empty.
+\newcommand*{\cventrycontext}[2]{%
+  \ifblank{#1}{}{\descriptionstyle{\textbf{Project:} #1\endgraf}\nobreak}%
+  \ifblank{#2}{}{\descriptionstyle{\textbf{Stack:} #2\endgraf}\nobreak}%
 }
 
 % Define an environment for cvsubentry
@@ -807,20 +860,20 @@
 % Each honor is one run of text so résumé parsers keep its date and ID with it.
 % Usage: \begin{cvhonors}
 \newenvironment{cvhonors}[1][]{%
-  \vspace{\dimexpr\acvSubsectionContentGap+1.5mm\relax}
+  \acvBeginSectionContent
   \begingroup
+  \setlength{\baselineskip}{\acvBodyLeading}%
   \setlength{\parindent}{0pt}%
   \setlength{\parskip}{0pt}%
   \raggedright
 }{%
   \endgroup
-  \vspace{\acvSubsectionContentBottomSkip}%
   \acvEndSectionContent
 }
 % Define a line of cv information(honor, award or something else)
 % Usage: \cvhonor{<position>}{<title>}{<location>}{<date>}
 \newcommand*{\cvhonor}[4]{%
-  \noindent\honorpositionstyle{#1}\ifempty{#2}{}{, \honortitlestyle{#2}}\ifempty{#4}{}{, \honordatestyle{#4}}\ifempty{#3}{}{\xleaders\hbox{\char32}\hfill\honorlocationstyle{Credential ID #3}}\par
+  \noindent\acvLeadStrut\honorpositionstyle{#1}\ifempty{#2}{}{, \honortitlestyle{#2}}\ifempty{#4}{}{, \honordatestyle{#4}}\ifempty{#3}{}{\xleaders\hbox{\char32}\hfill\honorlocationstyle{Credential ID #3}}\par
 }
 
 % Define an environment for cvskill
@@ -828,6 +881,7 @@
 \newenvironment{cvskills}{%
   \acvBeginSectionContent
   \begingroup
+  \setlength{\baselineskip}{\acvBodyLeading}%
   \setlength{\parindent}{0pt}%
   \setlength{\parskip}{0pt}%
   \raggedright
@@ -838,7 +892,7 @@
 % Define a line of cv information(skill)
 % Usage: \cvskill{<type>}{<skillset>}
 \newcommand*{\cvskill}[2]{%
-  \noindent\skilltypestyle{#1:}~\skillsetstyle{#2}\par
+  \noindent\acvLeadStrut\skilltypestyle{#1:}~\skillsetstyle{#2}\par
 }
 
 % Define an environment for project entries
@@ -846,6 +900,7 @@
   \acvBeginSectionContent
   \setbool{acvFirstProject}{true}%
   \begingroup
+  \setlength{\baselineskip}{\acvBodyLeading}%
   \setlength{\parindent}{0pt}
   \interlinepenalty=10000
   \setlength{\parskip}{0pt}
@@ -855,18 +910,18 @@
 }
 
 % Define a project entry
-% Usage: \cvproject{<title>}{<description>}
-\newcommand*{\cvproject}[2]{%
+% Usage: \cvproject{<title>}{<dates>}{<stack>}{<description>}
+\newcommand*{\cvproject}[4]{%
   \ifbool{acvFirstProject}
     {\setbool{acvFirstProject}{false}}
-    {\vspace{\acvItemGap}}%
-  \noindent\skilltypestyle{#1}\par\nobreak
-  \noindent\skillsetstyle{#2}\par
+    {\acvEntrySeparator}%
+  \noindent\vrule height\acvLeadHeight depth\z@ width\z@\skilltypestyle{#1}\hfill\entrydatestyle{#2}\par\nobreak
+  \ifblank{#3}{}{\noindent\descriptionstyle{\textbf{Stack:} #3}\par\nobreak}%
+  \skillsetstyle{#4\endgraf}%
 }
 
 % Define an environment for cvitems(for cventry)
 \newenvironment{cvitems}{%
-  \vspace{\acvEntryContentTopSkip}
   \begin{justify}
   \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
     \setlength{\parskip}{0pt}
@@ -874,7 +929,6 @@
 }{%
   \end{itemize}
   \end{justify}
-  \vspace{\acvEntryContentBottomSkip}
 }
 
 
