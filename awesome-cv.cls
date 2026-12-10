@@ -89,8 +89,8 @@
     ItalicFont=Geist-Italic.otf,
     BoldFont=Geist-SemiBold.otf,
     BoldItalicFont=Geist-SemiBoldItalic.otf,
-    FontFace={l}{n}{Font=Geist-ExtraLight.otf},
-    FontFace={l}{it}{Font=Geist-ExtraLightItalic.otf},
+    FontFace={l}{n}{Font=Geist-Light.otf},
+    FontFace={l}{it}{Font=Geist-LightItalic.otf},
   ]
   \setmonofont{GeistMono-Regular.otf}[Path=.build-cache/geist-font/GeistMono/otf/]
 }{
@@ -101,8 +101,8 @@
     ItalicFont=* Italic,
     BoldFont=Geist-SemiBold,
     BoldItalicFont=Geist-SemiBoldItalic,
-    FontFace={l}{n}{Font=Geist-ExtraLight},
-    FontFace={l}{it}{Font=Geist-ExtraLightItalic},
+    FontFace={l}{n}{Font=Geist-Light},
+    FontFace={l}{it}{Font=Geist-LightItalic},
   ]
   \setmonofont{Geist Mono}
 }
@@ -211,14 +211,14 @@
     \color{awesome}\sectionstyleface{\@acvSectionTmp}}%
       {\color{text}\sectionstyleface{\@acvSectionTmp}}}
 \newcommand*{\subsectionstyle}[1]{{\fontsize{10pt}{1em}\bodyfont\bfseries\color{awesome} #1}}
-\newcommand*{\paragraphstyle}{\fontsize{9pt}{1em}\bodyfontlight\upshape\color{text}}
+\newcommand*{\paragraphstyle}{\fontsize{9.5pt}{1em}\bodyfontlight\upshape\color{text}}
 
 % For elements of entry
 \newcommand*{\entrytitlestyle}[1]{{\fontsize{10pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
-\newcommand*{\entrypositionstyle}[1]{{\fontsize{8pt}{1em}\bodyfontlight\upshape\color{graytext} #1}}
-\newcommand*{\entrydatestyle}[1]{{\fontsize{8pt}{1em}\bodyfontlight\slshape\color{graytext} #1}}
-\newcommand*{\entrylocationstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
-\newcommand*{\descriptionstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\upshape\color{text} #1}}
+\newcommand*{\entrypositionstyle}[1]{{\fontsize{9.5pt}{1em}\bodyfont\upshape\color{awesome} #1}}
+\newcommand*{\entrydatestyle}[1]{{\fontsize{9.5pt}{1em}\bodyfontlight\slshape\color{graytext} #1}}
+\newcommand*{\entrylocationstyle}[1]{{\fontsize{9.5pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
+\newcommand*{\descriptionstyle}[1]{{\fontsize{9.5pt}{1em}\bodyfontlight\upshape\color{text} #1}}
 
 % For elements of subentry
 \newcommand*{\subentrytitlestyle}[1]{{\fontsize{8pt}{1em}\bodyfont\mdseries\color{graytext} #1}}
@@ -228,14 +228,14 @@
 \newcommand*{\subdescriptionstyle}[1]{{\fontsize{8pt}{1em}\bodyfontlight\upshape\color{text} #1}}
 
 % For elements of honor
-\newcommand*{\honortitlestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\color{graytext} #1}}
-\newcommand*{\honorpositionstyle}[1]{{\fontsize{9pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
-\newcommand*{\honordatestyle}[1]{{\fontsize{9pt}{1em}\bodyfont\color{graytext} #1}}
-\newcommand*{\honorlocationstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
+\newcommand*{\honortitlestyle}[1]{{\fontsize{9.5pt}{1em}\bodyfont\color{graytext} #1}}
+\newcommand*{\honorpositionstyle}[1]{{\fontsize{9.5pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
+\newcommand*{\honordatestyle}[1]{{\fontsize{9.5pt}{1em}\bodyfont\color{graytext} #1}}
+\newcommand*{\honorlocationstyle}[1]{{\fontsize{9.5pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
 
 % For elements of skill
 \newcommand*{\skilltypestyle}[1]{{\fontsize{10pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
-\newcommand*{\skillsetstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\color{text} #1}}
+\newcommand*{\skillsetstyle}[1]{{\fontsize{9.5pt}{1em}\bodyfontlight\color{text} #1}}
 
 % For elements of the cover letter
 \newcommand*{\lettersectionstyleface}[1]{{\fontsize{10pt}{12pt}\bodyfont\mdseries #1}}
@@ -472,6 +472,7 @@
 \newcommand{\acvItemGap}{0.6mm}
 \newcommand{\acvEntryContentTopSkip}{-4mm}
 \newcommand{\acvEntryContentBottomSkip}{0mm}
+\newcommand{\acvEntryContextBottomSkip}{0.5mm}
 
 \newbool{acvSectionContentStarted}
 \newbool{acvFirstEntry}
@@ -691,7 +692,7 @@
         {}%
         {%
           \ifbool{isstart}{\setbool{isstart}{false}}{\acvHeaderSocialSep}%
-          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{Telegram \@telegram}}%
+          \href{https://t.me/\@telegram}{\faAlt{Telegram: \@telegram}{\faTelegram}{Telegram @\@telegram}}%
         }%
       \ifthenelse{\isundefined{\@googlescholarid}}%
         {}%
@@ -779,6 +780,17 @@
   \end{tabular*}\par
 }
 
+% Usage inside the <description> of \cventry, before cvitems:
+%   \cventrycontext{<one-line product description>}{<comma-separated stack>}
+% Either argument may be empty. cvitems is pulled up to sit under the entry
+% header, so the pull is cancelled once these lines precede it.
+\newcommand*{\cventrycontext}[2]{%
+  \ifblank{#1}{}{\descriptionstyle{\itshape #1}\par}%
+  \ifblank{#2}{}{\descriptionstyle{Stack: #2}\par}%
+  \vspace{-\acvEntryContentTopSkip}%
+  \vspace{\acvEntryContextBottomSkip}%
+}
+
 % Define an environment for cvsubentry
 \newenvironment{cvsubentries}{%
   \begin{center}
@@ -855,13 +867,14 @@
 }
 
 % Define a project entry
-% Usage: \cvproject{<title>}{<description>}
-\newcommand*{\cvproject}[2]{%
+% Usage: \cvproject{<title>}{<dates>}{<stack>}{<description>}
+\newcommand*{\cvproject}[4]{%
   \ifbool{acvFirstProject}
     {\setbool{acvFirstProject}{false}}
     {\vspace{\acvItemGap}}%
-  \noindent\skilltypestyle{#1}\par\nobreak
-  \noindent\skillsetstyle{#2}\par
+  \noindent\skilltypestyle{#1}\hfill\entrydatestyle{#2}\par\nobreak
+  \ifblank{#3}{}{\noindent\descriptionstyle{Stack: #3}\par\nobreak}%
+  \skillsetstyle{#4\endgraf}%
 }
 
 % Define an environment for cvitems(for cventry)
