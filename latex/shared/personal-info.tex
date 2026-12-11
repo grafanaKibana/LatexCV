@@ -14,15 +14,23 @@
 \ifdefstring{\cvVariant}{dotnet}
   {\position{Senior .NET \& AI Engineer}}
   {\position{Senior AI Engineer}}
-\address{Budapest, Hungary}
+\ifdefstring{\cvVariant}{dotnet}
+  {\hypersetup{
+    pdftitle={Nikita Reshetnik, Senior .NET \& AI Engineer},
+    pdfkeywords={.NET, C\#, ASP.NET Core, Microservices, Entity Framework Core, Kafka, Azure, SQL Server, LLM, Azure OpenAI}}}
+  {\hypersetup{
+    pdftitle={Nikita Reshetnik, Senior AI Engineer},
+    pdfkeywords={AI Engineer, LLM, RAG, Azure OpenAI, Microsoft Agent Framework, Multi-Agent Systems, Embeddings, Vector Search, LLM Evaluation, Python, LangChain, C\#, .NET}}}
+\hypersetup{pdfauthor={Nikita Reshetnik}}
+\address{Budapest, Hungary (open to relocation)}
 
-\mobile{+38 (097) 337 13 37}
+\mobile{+380 97 337 13 37}
 \email{reshetnik.nikita@gmail.com}
 %\dateofbirth{January 1st, 1970}
 \homepage{reshetnik.dev}
 \github{grafanaKibana}
 \linkedin{nikitareshetnik}
-\telegram{@reshetnigram}
+\telegram{reshetnigram}
 
 \ifx\personalQuote\empty\else
   \quote{\personalQuote}
