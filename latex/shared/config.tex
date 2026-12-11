@@ -1,6 +1,13 @@
 %-------------------------------------------------------------------------------
 %	CONFIGURATIONS (SHARED)
 %-------------------------------------------------------------------------------
+% Emit real space glyphs so PDF text extraction keeps word boundaries.
+\XeTeXinterwordspaceshaping=2
+
+% Avoid hyphenating words across lines so résumé parsers keep keywords whole.
+\hyphenpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+
 % Configure page margins with geometry
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
 
@@ -22,22 +29,17 @@
 \renewcommand{\acvSubsectionContentGap}{0.2mm}
 
 % Normalizes the bottom edge of subsection tables before another subsection or section.
-\renewcommand{\acvSubsectionContentBottomSkip}{0.8mm}
 
 % Sets the intentional gap between consecutive roles after list padding is normalized.
-\renewcommand{\acvEntryGap}{2.55mm}
+\renewcommand{\acvEntryGap}{1.8mm}
 
 % Removes the extra top inset created when an entry table contains a description row.
-\renewcommand{\acvEntryDescriptionTopSkip}{-0.75mm}
 
 % Sets the gap between stacked project title-and-description blocks.
-\renewcommand{\acvItemGap}{0.6mm}
 
 % Pulls an experience bullet list toward its role metadata rows.
-\renewcommand{\acvEntryContentTopSkip}{-4mm}
 
 % Removes the itemize/table padding after every experience bullet list.
-\renewcommand{\acvEntryContentBottomSkip}{-4.8mm}
 
 % Color for highlights
 % Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
