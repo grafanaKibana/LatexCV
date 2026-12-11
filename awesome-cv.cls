@@ -814,13 +814,14 @@
   % The last row ends a strut depth below its baseline, so the description
   % is set one body line below that baseline.
   \prevdepth=\acvTailDepth
-  % An entry is never split across pages.
+  % An entry is never split across pages. The \nobreak inside each style
+  % follows its colour special, which would otherwise allow a break.
   \ifblank{#5}{}{%
     \nobreak
     \vspace{\acvEntryDescriptionGap}%
     {\interlinepenalty\@M \clubpenalty\@M \widowpenalty\@M
      \@beginparpenalty\@M \@itempenalty\@M
-     \raggedright\descriptionstyle{#5\endgraf}}%
+     \raggedright\descriptionstyle{\nobreak#5\endgraf}}%
   }%
 }
 
@@ -828,8 +829,8 @@
 %   \cventrycontext{<one-line product description>}{<comma-separated stack>}
 % Either argument may be empty.
 \newcommand*{\cventrycontext}[2]{%
-  \ifblank{#1}{}{\descriptionstyle{\textbf{Project:} #1\endgraf}\nobreak}%
-  \ifblank{#2}{}{\descriptionstyle{\textbf{Stack:} #2\endgraf}\nobreak}%
+  \ifblank{#1}{}{\descriptionstyle{\nobreak\textbf{Project:} #1\endgraf}\nobreak}%
+  \ifblank{#2}{}{\descriptionstyle{\nobreak\textbf{Stack:} #2\endgraf}\nobreak}%
 }
 
 % Define an environment for cvsubentry
